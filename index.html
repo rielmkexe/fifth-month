@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Letter For Chielite</title>
+
+<!-- GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Annie+Use+Your+Telescope&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #eee6d8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    color: #514336;
+    font-family: Georgia, serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+}
+
+/* HEADER */
+
+.subtitle {
+    font-family: "Annie Use Your Telescope", cursive;
+    font-size: 19px;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+    color: #8d7965;
+    text-transform: uppercase;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 290px;
+    background: linear-gradient(135deg, #eadbc4, #d8c2a1);
+    border: 1px solid #c6b293;
+    box-shadow: 0 15px 35px #7b69502b;
+    overflow: hidden;
+    transition: opacity .5s ease;
+}
+
+/* ENVELOPE TEXT */
+
+.envelope-text {
+    position: absolute;
+    z-index: 3;
+    top: 115px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: "Annie Use Your Telescope", cursive;
+    font-size: 34px;
+    color: #66503c;
+    pointer-events: none;
+}
+
+/* ENVELOPE FLAP */
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 240px solid transparent;
+    border-right: 240px solid transparent;
+    border-top: 175px solid #d3bd9e;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* POSTAGE STAMP */
+
+.stamp {
+    position: absolute;
+    z-index: 5;
+    top: 18px;
+    right: 18px;
+    width: 85px;
+    height: 105px;
+    background: #f5ead6;
+    border: 2px dashed #a78b69;
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: #775c43;
+    transition: transform .3s, background .3s;
+}
+
+.stamp:hover {
+    transform: rotate(4deg) scale(1.05);
+    background: #fff8e9;
+}
+
+.stamp .heart {
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.stamp small {
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.stamp::after {
+    content: "CLICK TO OPEN";
+    position: absolute;
+    bottom: -23px;
+    white-space: nowrap;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: #765d45;
+}
+
+/* LETTER */
+
+.letter {
+    display: none;
+    background: #fbf5e9;
+    padding: 40px 27px;
+    margin-top: 25px;
+    text-align: left;
+    border: 1px solid #dfcfb6;
+    box-shadow: 0 12px 30px #78674b22;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* LETTER HEADER */
+
+.letter-header {
+    text-align: center;
+    font-family: "Annie Use Your Telescope", cursive;
+    font-size: 17px;
+    letter-spacing: 3px;
+    color: #a18a6d;
+    margin-bottom: 30px;
+}
+
+/* GREETING */
+
+.letter h2 {
+    font-family: "Annie Use Your Telescope", cursive;
+    font-size: 28px;
+    font-weight: normal;
+    text-align: center;
+    margin-bottom: 25px;
+    line-height: 1.8;
+    color: #514336;
+}
+
+/* MAIN LETTER FONT */
+
+.letter p {
+    font-family: "Caveat", cursive;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #514336;
+    text-align: left;
+}
+
+/* SIGNATURE */
+
+.signature {
+    margin-top: 35px;
+    text-align: center;
+    font-family: "Caveat", cursive;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.8;
+    color: #514336;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 30px;
+    font-family: "Annie Use Your Telescope", cursive;
+    font-size: 17px;
+    letter-spacing: 2px;
+    text-align: center;
+    color: #927c62;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 500px) {
+
+    .envelope {
+        height: 270px;
+    }
+
+    .flap {
+        border-left-width: 50vw;
+        border-right-width: 50vw;
+    }
+
+    .envelope-text {
+        font-size: 30px;
+    }
+
+    .letter {
+        padding: 30px 20px;
+    }
+
+    .letter h2 {
+        font-size: 25px;
+    }
+
+    .letter p {
+        font-size: 19px;
+        line-height: 1.8;
+    }
+
+    .signature {
+        font-size: 23px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="subtitle">
+        A Special Delivery For You
+    </div>
+
+    <!-- ENVELOPE OPENING SCREEN -->
+
+    <div class="envelope" id="envelope">
+
+        <div class="flap"></div>
+
+        <div class="envelope-text">
+            For my Chielite
+        </div>
+
+        <!-- CLICKABLE POSTAGE STAMP -->
+
+        <button
+            class="stamp"
+            onclick="openLetter()"
+            aria-label="Open your letter">
+
+            <span class="heart">♥</span>
+            <small>LOVE</small>
+            <small>POST</small>
+
+        </button>
+
+    </div>
+
+    <!-- LOVE LETTER -->
+
+    <div class="letter" id="letter">
+
+        <div class="letter-header">
+            A LETTER FROM MY HEART
+        </div>
+
+        <h2>To my dearest, Chielite,</h2>
+
+        <p>
+        Today marks the month we made it official. 153 days later, and here we are—almost half a year together. Happy motmot, babu :)
+        </p>
+
+        <p>
+        In the span of five months, I have learned so much about you, and I want to spend the rest of my life watching us grow together. Lately, we’ve had it rough—we’ve hurt each other and had misunderstandings—but we’re working through it. I know you’ve been caught up in your own thoughts lately that you aren’t ready to share with me, and I understand that. Just so you know, I can feel what you're going through because you’re my girl. I can tell when you’re having a bad day, and I apologize for the times I’ve fallen short.
+        </p>
+
+        <p>
+        Before you, I thought love was supposed to be loud. Then you came along and taught me that sometimes love is making sure I eat good food, remembering the tiny things I mention once, and making ordinary days—especially when we’re together, even just staying in your dorm the whole day—feel like my favorite memories.
+        </p>
+
+        <p>
+        I’ll never forget the way you make sure I’m on the safe side, how you surprise me with things I never asked for yet still do with your whole heart, and how you make me smile with your goofy facial expressions and jokes. Those are the memories I carry with me whenever we’re apart.
+        </p>
+
+        <p>
+        I truly admire the way you love the people in your life, even when they sometimes hurt you (and that includes me). Your kindness isn’t something you perform—it’s just who you are.
+        </p>
+
+        <p>
+        The truth is, loving you has made me braver. It scares me sometimes, too, because now I know what it means to have something worth protecting. Through thick and thin, I’d choose this feeling every time. I’d rather get hurt knowing where I went wrong than have you keep everything to yourself and feel alone.
+        </p>
+
+        <p>
+        Just so you know, I’m always right here. You know me—sometimes I struggle to put things into words—but you are not alone. I’m always here to love you and hold you whenever it feels like the world is against you.
+        </p>
+
+        <div class="signature">
+            I love you,<br>
+            Erin Mitchielite.
+        </div>
+
+        <div class="footer">
+            SENT WITH LOVE · ALWAYS YOURS
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function openLetter() {
+
+    const letter = document.getElementById("letter");
+    const envelope = document.getElementById("envelope");
+
+    letter.style.display = "block";
+
+    envelope.style.opacity = "0";
+
+    setTimeout(() => {
+
+        envelope.style.display = "none";
+
+        letter.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }, 500);
+
+}
+
+</script>
+
+</body>
+</html>
